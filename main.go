@@ -17,6 +17,7 @@ func main() {
 			rules.NewGoogleComputeSSLPolicyRule(),
 			rules.NewTerraformBackendTypeRule(),
 			rules.NewTerraformPreventProvisionersRule(),
+			rules.NewRTSAllowedProvidersRule(),
 		},
 		},
 	})

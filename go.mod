@@ -1,4 +1,4 @@
-module github.com/terraform-linters/tflint-ruleset-template
+module github.com/drewmullen/tflint-ruleset-rts
 
 go 1.25.1
 

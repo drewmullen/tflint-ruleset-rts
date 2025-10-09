@@ -8,38 +8,38 @@ import (
 	"github.com/terraform-linters/tflint-plugin-sdk/tflint"
 )
 
-// TerraformPreventProvisionersRule checks whether provisioner blocks are used in resources
-type TerraformPreventProvisionersRule struct {
+// RTSPreventProvisionersRule checks whether provisioner blocks are used in resources
+type RTSPreventProvisionersRule struct {
 	tflint.DefaultRule
 }
 
-// NewTerraformPreventProvisionersRule returns a new rule
-func NewTerraformPreventProvisionersRule() *TerraformPreventProvisionersRule {
-	return &TerraformPreventProvisionersRule{}
+// NewRTSPreventProvisionersRule returns a new rule
+func NewRTSPreventProvisionersRule() *RTSPreventProvisionersRule {
+	return &RTSPreventProvisionersRule{}
 }
 
 // Name returns the rule name
-func (r *TerraformPreventProvisionersRule) Name() string {
-	return "terraform_prevent_provisioners"
+func (r *RTSPreventProvisionersRule) Name() string {
+	return "rts_prevent_provisioners"
 }
 
 // Enabled returns whether the rule is enabled by default
-func (r *TerraformPreventProvisionersRule) Enabled() bool {
+func (r *RTSPreventProvisionersRule) Enabled() bool {
 	return true
 }
 
 // Severity returns the rule severity
-func (r *TerraformPreventProvisionersRule) Severity() tflint.Severity {
+func (r *RTSPreventProvisionersRule) Severity() tflint.Severity {
 	return tflint.ERROR
 }
 
 // Link returns the rule reference link
-func (r *TerraformPreventProvisionersRule) Link() string {
+func (r *RTSPreventProvisionersRule) Link() string {
 	return "https://developer.hashicorp.com/terraform/language/block/resource#provisioner"
 }
 
 // Check checks whether provisioner blocks are used in any resource
-func (r *TerraformPreventProvisionersRule) Check(runner tflint.Runner) error {
+func (r *RTSPreventProvisionersRule) Check(runner tflint.Runner) error {
 	// Get all resources with provisioner blocks
 	resources, err := runner.GetModuleContent(&hclext.BodySchema{
 		Blocks: []hclext.BlockSchema{

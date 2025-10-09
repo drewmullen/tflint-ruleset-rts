@@ -1,11 +1,11 @@
-# terraform_prevent_provisioners
+# rts_prevent_provisioners
 
 Disallow the use of `provisioner` blocks in resources.
 
 ## Configuration
 
 ```hcl
-rule "terraform_prevent_provisioners" {
+rule "rts_prevent_provisioners" {
   enabled = true
 }
 ```
@@ -37,12 +37,12 @@ resource "aws_instance" "web" {
 $ tflint
 2 issue(s) found:
 
-Error: Provisioner 'file' is not allowed. Use configuration management tools or other means instead of provisioners (terraform_prevent_provisioners)
+Error: Provisioner 'file' is not allowed. Use configuration management tools or other means instead of provisioners (rts_prevent_provisioners)
 
   on main.tf line 6:
    6:   provisioner "file" {
 
-Error: Provisioner 'remote-exec' is not allowed. Use configuration management tools or other means instead of provisioners (terraform_prevent_provisioners)
+Error: Provisioner 'remote-exec' is not allowed. Use configuration management tools or other means instead of provisioners (rts_prevent_provisioners)
 
   on main.tf line 12:
   12:   provisioner "remote-exec" {

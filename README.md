@@ -1,44 +1,76 @@
-# TFLint Ruleset Template
-[![Build Status](https://github.com/terraform-linters/tflint-ruleset-template/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/terraform-linters/tflint-ruleset-template/actions)
+# TFLint Ruleset for RTS (Terraform Security Standards)
 
-This is a template repository for building a custom ruleset. You can create a plugin repository from "Use this template". See also [Writing Plugins](https://github.com/terraform-linters/tflint/blob/master/docs/developer-guide/plugins.md).
+TFLint ruleset plugin for enforcing Terraform security and compliance standards.
+
+This ruleset provides rules to enforce best practices and security standards for Terraform configurations.
 
 ## Requirements
 
 - TFLint v0.42+
-- Go v1.25
+- Go v1.24
 
 ## Installation
 
-TODO: This template repository does not contain release binaries, so this installation will not work. Please rewrite for your repository. See the "Building the plugin" section to get this template ruleset working.
-
-You can install the plugin with `tflint --init`. Declare a config in `.tflint.hcl` as follows:
+Add the plugin configuration to your `.tflint.hcl` file:
 
 ```hcl
-plugin "template" {
+plugin "rts" {
   enabled = true
-
   version = "0.1.0"
-  source  = "github.com/terraform-linters/tflint-ruleset-template"
-
-  signing_key = <<-KEY
-  -----BEGIN PGP PUBLIC KEY BLOCK-----
-  mQINBGCqS2YBEADJ7gHktSV5NgUe08hD/uWWPwY07d5WZ1+F9I9SoiK/mtcNGz4P
-  JLrYAIUTMBvrxk3I+kuwhp7MCk7CD/tRVkPRIklONgtKsp8jCke7FB3PuFlP/ptL
-  SlbaXx53FCZSOzCJo9puZajVWydoGfnZi5apddd11Zw1FuJma3YElHZ1A1D2YvrF
-  ...
-  KEY
+  source  = "github.com/drewmullen/tflint-ruleset-rts"
 }
+```
+
+Then initialize TFLint to install the plugin:
+
+```
+$ tflint --init
 ```
 
 ## Rules
 
+This ruleset includes the following rules:
+
 |Name|Description|Severity|Enabled|Link|
 | --- | --- | --- | --- | --- |
-|aws_instance_example_type|Example rule for accessing and evaluating top-level attributes|ERROR|✔||
-|aws_s3_bucket_example_lifecycle_rule|Example rule for accessing top-level/nested blocks and attributes under the blocks|ERROR|✔||
-|google_compute_ssl_policy|Example rule with a custom rule config|WARNING|✔||
-|terraform_backend_type|Example rule for accessing other than resources|ERROR|✔||
+|rts_prevent_provisioners|Disallow the use of provisioner blocks|ERROR|✔|[docs](docs/rules/rts_prevent_provisioners.md)|
+|rts_allowed_providers|Require that only specified providers are used (configurable)|ERROR|✘|[docs](docs/rules/rts_allowed_providers.md)|
+
+### Configuration
+
+The `rts_allowed_providers` rule requires configuration to specify which providers are allowed:
+
+```hcl
+plugin "rts" {
+  enabled = true
+}
+
+rule "rts_prevent_provisioners" {
+  enabled = true
+}
+
+rule "rts_allowed_providers" {
+  enabled = true
+  allowed = ["aws", "azurerm"]  # Only allow AWS and Azure providers
+}
+```
+
+## Example Usage
+
+```
+$ tflint
+2 issue(s) found:
+
+Error: Provisioner 'file' is not allowed. Use configuration management tools or other means instead of provisioners (rts_prevent_provisioners)
+
+  on main.tf line 10:
+  10:   provisioner "file" {
+
+Error: Resource uses provider 'google' which is not allowed. Allowed providers: [aws, azurerm] (rts_allowed_providers)
+
+  on main.tf line 20:
+  20: resource "google_compute_instance" "vm" {
+```
 
 ## Building the plugin
 
@@ -54,13 +86,29 @@ You can easily install the built plugin with the following:
 $ make install
 ```
 
-You can run the built plugin like the following:
+Note that if you install the plugin with `make install`, you must omit the `version` and `source` attributes in `.tflint.hcl`:
 
-```
-$ cat << EOS > .tflint.hcl
-plugin "template" {
+```hcl
+plugin "rts" {
   enabled = true
 }
-EOS
-$ tflint
 ```
+
+## Development
+
+### Running Tests
+
+```bash
+go test ./...
+```
+
+### Running Specific Rule Tests
+
+```bash
+go test -v ./rules -run Test_RTSPreventProvisioners
+go test -v ./rules -run Test_RTSAllowedProvidersRule
+```
+
+## License
+
+This project is licensed under the Mozilla Public License 2.0 - see the [LICENSE](LICENSE) file for details.

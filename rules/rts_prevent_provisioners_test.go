@@ -7,7 +7,7 @@ import (
 	"github.com/terraform-linters/tflint-plugin-sdk/helper"
 )
 
-func Test_TerraformPreventProvisioners(t *testing.T) {
+func Test_RTSPreventProvisioners(t *testing.T) {
 	tests := []struct {
 		Name     string
 		Content  string
@@ -27,7 +27,7 @@ resource "aws_instance" "web" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'file' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -50,7 +50,7 @@ resource "aws_instance" "web" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'local-exec' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -82,7 +82,7 @@ resource "aws_instance" "web" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'remote-exec' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -113,7 +113,7 @@ resource "aws_instance" "web" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'file' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -122,7 +122,7 @@ resource "aws_instance" "web" {
 					},
 				},
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'remote-exec' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -146,7 +146,7 @@ resource "aws_instance" "web" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'local-exec' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -170,7 +170,7 @@ resource "aws_instance" "web" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'local-exec' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -212,7 +212,7 @@ resource "aws_instance" "web2" {
 }`,
 			Expected: helper.Issues{
 				{
-					Rule:    NewTerraformPreventProvisionersRule(),
+					Rule:    NewRTSPreventProvisionersRule(),
 					Message: "Provisioner 'file' is not allowed. Use configuration management tools or other means instead of provisioners",
 					Range: hcl.Range{
 						Filename: "resource.tf",
@@ -224,7 +224,7 @@ resource "aws_instance" "web2" {
 		},
 	}
 
-	rule := NewTerraformPreventProvisionersRule()
+	rule := NewRTSPreventProvisionersRule()
 
 	for _, test := range tests {
 		t.Run(test.Name, func(t *testing.T) {

@@ -43,6 +43,7 @@ The `rts_allowed_providers` rule requires configuration to specify which provide
 ```hcl
 plugin "rts" {
   enabled = true
+  source  = "github.com/drewmullen/tflint-ruleset-rts"
 }
 
 rule "rts_prevent_provisioners" {

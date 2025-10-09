@@ -1,13 +1,12 @@
-# TFLint Ruleset for RTS (Terraform Security Standards)
+# TFLint Ruleset for RTS 
 
-TFLint ruleset plugin for enforcing Terraform security and compliance standards.
+TFLint ruleset plugin for enforcing various Terraform security features
 
 This ruleset provides rules to enforce best practices and security standards for Terraform configurations.
 
 ## Requirements
 
 - TFLint v0.42+
-- Go v1.24
 
 ## Installation
 

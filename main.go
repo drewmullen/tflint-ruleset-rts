@@ -11,12 +11,13 @@ func main() {
 		RuleSet: &tflint.BuiltinRuleSet{
 			Name:    "template",
 			Version: "0.1.0",
-			Rules: []tflint.Rule{
-				rules.NewAwsInstanceExampleTypeRule(),
-				rules.NewAwsS3BucketExampleLifecycleRule(),
-				rules.NewGoogleComputeSSLPolicyRule(),
-				rules.NewTerraformBackendTypeRule(),
-			},
+		Rules: []tflint.Rule{
+			rules.NewAwsInstanceExampleTypeRule(),
+			rules.NewAwsS3BucketExampleLifecycleRule(),
+			rules.NewGoogleComputeSSLPolicyRule(),
+			rules.NewTerraformBackendTypeRule(),
+			rules.NewTerraformPreventProvisionersRule(),
+		},
 		},
 	})
 }

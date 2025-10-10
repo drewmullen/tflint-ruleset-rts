@@ -33,7 +33,7 @@ resource "aws_instance" "web" {
 }
 ```
 
-```
+```shell
 $ tflint
 2 issue(s) found:
 

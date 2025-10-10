@@ -14,6 +14,7 @@ func main() {
 		Rules: []tflint.Rule{
 			rules.NewRTSPreventProvisionersRule(),
 			rules.NewRTSAllowedProvidersRule(),
+			rules.NewRTSDeniedProvidersRule(),
 		},
 		},
 	})

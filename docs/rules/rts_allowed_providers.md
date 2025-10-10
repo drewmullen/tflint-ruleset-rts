@@ -46,7 +46,7 @@ ephemeral "random_password" "admin" {
 }
 ```
 
-```
+```shell
 $ tflint
 4 issue(s) found:
 

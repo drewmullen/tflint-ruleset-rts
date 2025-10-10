@@ -1,8 +1,10 @@
-# TFLint Ruleset for RTS 
+# TFLint Ruleset for Terraform 
 
 TFLint ruleset plugin for enforcing various Terraform security features
 
 This ruleset provides rules to enforce best practices and security standards for Terraform configurations.
+
+### NOTE: This code is not intended for production usage and is maintained in a "best effort" methodology
 
 ## Requirements
 

@@ -25,7 +25,7 @@ func (r *RTSPreventProvisionersRule) Name() string {
 
 // Enabled returns whether the rule is enabled by default
 func (r *RTSPreventProvisionersRule) Enabled() bool {
-	return true
+	return false
 }
 
 // Severity returns the rule severity

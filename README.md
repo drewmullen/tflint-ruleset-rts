@@ -64,7 +64,7 @@ This ruleset includes the following rules:
 
 |Name|Description|Severity|Enabled|Link|
 | --- | --- | --- | --- | --- |
-|rts_prevent_provisioners|Disallow the use of provisioner blocks|ERROR|✔|[docs](docs/rules/rts_prevent_provisioners.md)|
+|rts_prevent_provisioners|Disallow the use of provisioner blocks|ERROR|✘|[docs](docs/rules/rts_prevent_provisioners.md)|
 |rts_allowed_providers|Require that only specified providers are used (configurable)|ERROR|✘|[docs](docs/rules/rts_allowed_providers.md)|
 |rts_denied_providers|Require that specified providers are not used (configurable)|ERROR|✘|[docs](docs/rules/rts_denied_providers.md)|
 
